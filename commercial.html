@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Commercial Electrical Services | JBM Electrical Contractors</title>
+    <title>Domestic Electrical Services | JBM Electrical Contractors</title>
     <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
-    <meta name="description" content="Commercial electrical services across Melbourne. Shop fit-outs, lighting, new construction wiring, fire alarms, emergency lighting and more. Licensed and insured. REC 26019.">
+    <meta name="description" content="Residential electrical services across Melbourne. Power points, lighting, switchboard upgrades, EV chargers, safety switches and more. Licensed and insured. REC 26019.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
-    <link rel="preload" href="assets/images/commercial.avif" as="image">
+        <link rel="preload" href="assets/images/domestic.jpg" as="image">
     <link rel="stylesheet" href="css/styles.css">
     <style>
         /* Hero */
@@ -116,7 +116,6 @@
             margin-top: 32px;
         }
         .sp-detail-outro + .sp-detail-outro { margin-top: 18px; }
-        .sp-includes-lead { font-size: 14.5px; line-height: 1.6; color: var(--text); margin: -6px 0 18px; }
         .sp-includes-wrap {
             background: var(--off-white);
             padding: 32px 36px; margin-top: 36px;
@@ -126,6 +125,25 @@
             font-size: 10px; font-weight: 600; letter-spacing: .2em;
             text-transform: uppercase; color: var(--amber); margin-bottom: 20px;
         }
+        /* Optional service photo: text left, sticky photo right (desktop) */
+        .sp-detail-grid { display: grid; grid-template-columns: minmax(0,1fr) 400px; gap: 56px; align-items: start; }
+        .sp-detail-grid .sp-includes-wrap { max-width: none; }
+        .sp-detail-media { position: sticky; top: 110px; margin: 0; }
+        .sp-detail-media::before {
+            content: ""; position: absolute; top: 16px; left: -16px; width: 100%; height: 100%;
+            border: 2px solid var(--amber); opacity: .25; z-index: 0;
+        }
+        .sp-detail-media img {
+            position: relative; z-index: 1; display: block; width: 100%; height: auto;
+            aspect-ratio: var(--ratio, 1 / 1); object-fit: cover;
+        }
+        @media (max-width: 1100px) {
+            .sp-detail-grid { grid-template-columns: 1fr; gap: 32px; }
+            .sp-detail-media { position: static; order: -1; }
+            .sp-detail-media::before { display: none; }
+            .sp-detail-media img { aspect-ratio: 3 / 2; }
+        }
+        .sp-includes-lead { font-size: 14.5px; line-height: 1.6; color: var(--text); margin: -6px 0 18px; }
         .sp-includes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
         .sp-includes-item {
             display: flex; align-items: flex-start; gap: 12px;
@@ -187,7 +205,7 @@
             <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
             <div class="nav-item"><a href="about.html" class="nav-link">About</a></div>
             <div class="nav-item">
-                <a href="domestic.html" class="nav-link">Domestic <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
+                <a href="domestic.html" class="nav-link nav-active">Domestic <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
                 <div class="dropdown">
                     <a href="domestic.html#power-points-switches" class="dd-link">Power Points &amp; Switches</a>
                     <a href="domestic.html#lighting-downlights" class="dd-link">Lighting &amp; Downlight Installation</a>
@@ -207,7 +225,7 @@
                 </div>
             </div>
             <div class="nav-item">
-                <a href="commercial.html" class="nav-link nav-active">Commercial <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
+                <a href="commercial.html" class="nav-link">Commercial <svg class="chevron" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4"/></svg></a>
                 <div class="dropdown">
                     <a href="commercial.html#shop-fitouts" class="dd-link">Commercial Shop Fit-outs</a>
                     <a href="commercial.html#tenant-improvements" class="dd-link">Commercial Tenant Improvement Works</a>
@@ -270,16 +288,16 @@
      HERO
 ============================================================ -->
 <section class="svc-hero">
-    <div class="svc-hero-bg" style="background-image:url('assets/images/commercial.avif');"></div>
+    <div class="svc-hero-bg" style="background-image:url('assets/images/domestic.jpg');"></div>
     <div class="svc-hero-overlay"></div>
     <div class="svc-hero-inner">
         <div class="svc-breadcrumb">
             <a href="index.html">Home</a>
             <span>/</span>
-            Commercial Electrical Services
+            Domestic Electrical Services
         </div>
         <h1 class="svc-hero-title">
-            Commercial
+            Domestic
             <em>Electrical Services</em>
         </h1>
         <div class="svc-hero-rule"></div>
@@ -324,7 +342,7 @@
     <div class="foot-inner">
         <div>
             <img class="foot-logo" src="assets/images/jbm-logo.svg" alt="JBM Electrical Contractors">
-            <p class="foot-about">JBM Electrical is a fully licensed and insured electrical contractor based in Melbourne’s western suburbs, with offices in Point Cook and Streatham, Victoria. Backed by more than 50 years of combined industry experience, we provide prompt and reliable electrical services to residential, commercial, industrial, and rural clients across Melbourne and regional Victoria.</p>
+            <p class="foot-about">JBM Electrical is a fully licensed and insured electrical contractor based in Melbourne’s western suburbs, with offices in Point Cook and Streatham, Victoria. Backed by more than 50 years of combined industry experience, we provide prompt and reliable electrical services to residential, commercial, industrial, and rural clients across Melbourne, Ballarat and regional Victoria.</p>
             <div class="foot-social">
                 <a href="https://facebook.com" target="_blank" class="soc-btn" title="Facebook">
                     <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
@@ -382,6 +400,7 @@
                 <div>
                     <div class="foot-c-lbl">Location</div>
                     <div class="foot-c-val">Based in Point Cook and Streatham, Victoria</div>
+                    <div class="foot-c-val">Servicing Melbourne, Ballarat and regional Victoria</div>
                 </div>
             </div>
         </div>
@@ -394,197 +413,167 @@
 </footer>
 
 <script>
-window.JBM_CATEGORY = "Commercial";
-window.JBM_CATEGORY_INTRO = "JBM works across Melbourne's commercial sector, from single tenancy fit-outs to ongoing shopping centre maintenance. Here is the full range of what we do.";
+window.JBM_CATEGORY = "Domestic";
+window.JBM_CATEGORY_INTRO = "JBM handles residential electrical work across Melbourne. From small repairs and single installations through to full switchboard upgrades, here is what we cover.";
 window.JBM_SERVICES = {
-    "shop-fitouts": {
-        title: "Commercial Shop Fit-outs",
-        intro: [
-            "JBM Electrical Contractors delivers complete electrical solutions for commercial shop fit-outs across Melbourne and regional country towns. Whether you're opening a new business, renovating an existing premises or fitting out a brand-new tenancy, we provide reliable, high-quality electrical installations completed to specification and on schedule.",
-            "We work closely with builders, shopfitters, business owners and project managers to ensure every stage of the electrical installation is completed efficiently, safely and in accordance with Australian Standards, helping your business open on time and ready to operate."
-        ],
-        includes: [
-            "Complete electrical fit-outs for new and existing tenancies",
-            "Power and lighting design and installation",
-            "LED lighting and energy-efficient lighting upgrades",
-            "Emergency and exit lighting installation",
-            "Switchboard installation and upgrades",
-            "Data, phone and network cabling",
-            "TV and audiovisual wiring",
-            "General power outlets and dedicated circuits",
-            "Three-phase power installations",
-            "Electrical supply for commercial kitchens and equipment",
-            "Air conditioning electrical connections",
-            "Test and tag services",
-            "Emergency lighting testing",
-            "Safety switch (RCD) installation",
-            "Electrical fault finding and repairs",
-            "Final testing, commissioning and compliance certification"
-        ],
-        outro: [
-            "Whether you're fitting out a retail shop, café, restaurant, office, medical clinic, warehouse or other commercial premises, JBM Electrical has the experience to deliver professional results with minimal disruption to your project."
-        ],
-        related: ["lighting-installations","new-construction-wiring","tenant-improvements"]
+    "power-points-switches": {
+        image: { src: "assets/images/svc-power-points.avif", alt: "A JBM electrician wiring a wall power point", pos: "75% 40%" },
+        title: "Power Points & Switches",
+        intro: "Whether you need an extra power point in the kitchen, a replacement for a worn-out outlet, or a faulty switch sorted out, JBM handles it properly and to code.",
+        includes: ["New power point installation","Replacement of damaged or faulty outlets","Outdoor and weatherproof power points","USB power points","Double and multi power point upgrades","Safety switch protected circuits"],
+        related: ["switchboard-upgrades","safety-switches","data-tv-points"]
     },
-    "tenant-improvements": {
-        title: "Commercial Tenant Improvement Works",
+    "lighting-downlights": {
+        image: { src: "assets/images/svc-lighting.avif", alt: "A JBM electrician installing a ceiling light", pos: "35% 40%" },
+        title: "Lighting & Downlight Installation",
         intro: [
-            "We work closely with builders, project managers, property owners and commercial tenants to ensure all electrical modifications are completed efficiently, safely and on schedule. From minor alterations to complete tenancy reconfigurations, JBM delivers quality workmanship with minimal disruption to your project."
+            "From LED downlights and ceiling lights to chandeliers, feature lighting and outdoor lighting, we install lighting solutions to suit your home, lifestyle and budget."
         ],
         includes: [
-            "Lighting modifications and upgrades",
-            "LED lighting conversions",
-            "Power circuit alterations and new dedicated circuits",
-            "Relocation and installation of power points and switches",
-            "Data, communications and network point installation",
-            "Switchboard upgrades and modifications",
-            "Three-phase power alterations where required",
-            "Emergency and exit lighting modifications",
-            "Electrical work for office, retail and commercial fit-outs",
-            "Electrical fault finding and repairs during refurbishment",
-            "Testing, commissioning and compliance certification",
-            "Handover documentation and compliance reports"
+            "LED downlight supply and installation",
+            "Replacement of old halogen lights",
+            "Ceiling, pendant and feature lighting",
+            "Chandelier and decorative lighting",
+            "Dimmer and smart lighting installation",
+            "Kitchen, bathroom and living area lighting",
+            "Outdoor, security and sensor lighting",
+            "Garage, shed and workshop lighting",
+            "Fault finding and light fitting replacement",
+            "Energy-efficient lighting advice",
+            "Testing and certification to Australian Standards"
         ],
-        related: ["shop-fitouts","network-data","lighting-installations"]
+        related: ["ceiling-exhaust-fans","smart-home-automation","electrical-heating"]
     },
-    "medical-dental": {
-        title: "Medical & Dental Centre Electrical Services",
+    "ceiling-exhaust-fans": {
+        title: "Ceiling & Exhaust Fans",
         intro: [
-            "JBM Electrical Contractors provides specialised electrical services for medical centres, dental clinics and allied health facilities across Melbourne and regional country towns.",
-            "Whether you're building a new clinic, renovating an existing practice or upgrading your electrical infrastructure, JBM delivers professional installations and maintenance with minimal disruption to staff and patients."
+            "JBM Electrical supplies and installs a wide range of ceiling fans, exhaust fans, bathroom heater, fan and light combinations (IXL units) as well as rangehoods for kitchens."
         ],
         includes: [
-            "Complete electrical installations for new medical and dental practices",
-            "Medical and dental clinic fit-outs",
-            "Power and dedicated circuits for specialised equipment",
-            "LED lighting and energy-efficient lighting upgrades",
-            "Consultation room, treatment room and surgery lighting",
-            "Emergency and exit lighting installation and testing",
-            "Switchboard upgrades and electrical distribution",
-            "Data, communications and network cabling",
-            "Power and data outlets for consulting rooms and reception areas",
-            "Uninterruptible Power Supply (UPS) electrical connections",
-            "Electrical fault finding and repairs",
-            "Preventative electrical maintenance",
-            "Safety switch (RCD) installation and testing",
-            "Testing, commissioning and compliance certification"
+            "Bathroom exhaust fan (ducted & non ducted) installation",
+            "Bathroom Heat/Fan/Light Combo (IXL) Installation",
+            "Kitchen rangehood installation and replacement",
+            "Remote and Wall controlled Ceiling Fan installation",
+            "Wall Mount Fan installation"
         ],
-        related: ["emergency-exit-lighting","fault-finding","lighting-installations"]
+        related: ["air-conditioning","lighting-downlights","rangehood-installations"]
     },
-    "bakeries-hospitality": {
-        title: "Bakeries & Hospitality Electrical Services",
+    "stove-oven-cooktop": {
+        title: "Stove, Oven & Cooktop Installations",
         intro: [
-            "JBM Electrical Contractors provides specialised electrical services for bakeries, cafés, restaurants, commercial kitchens and hospitality venues across Melbourne and regional country towns.",
-            "Whether you're opening a new venue, renovating an existing business or upgrading your electrical infrastructure, JBM delivers professional electrical solutions designed to meet the high power demands of commercial kitchens and food preparation areas."
+            "Whether you're replacing an old appliance or fitting out a new home, we ensure every electrical connection is completed safely, efficiently and in accordance with Australian Standards. We can also inspect your existing wiring and switchboard to ensure it is suitable for your new appliance."
         ],
         includes: [
-            "Three-phase power installation and upgrades",
-            "Electrical connections for commercial ovens, mixers, proofers and bakery equipment",
-            "Power supply for coffee machines, refrigeration and commercial kitchen equipment",
-            "Exhaust fan and commercial ventilation wiring",
-            "Kitchen canopy and make-up air electrical connections",
-            "LED lighting installation and energy-efficient lighting upgrades",
-            "Emergency and exit lighting installation and testing",
-            "Switchboard upgrades and additional electrical capacity",
-            "Dedicated power circuits for high-load equipment",
-            "Data and communications cabling",
-            "Electrical fault finding and emergency repairs",
-            "Scheduled preventative maintenance programs",
-            "Testing, commissioning and compliance certification"
-        ],
-        related: ["shop-fitouts","fault-finding","lighting-installations"]
-    },
-    "shopping-centre-maintenance": {
-        title: "Shopping Centre Electrical Maintenance",
-        intro: [
-            "JBM Electrical Contractors provides reliable electrical maintenance and repair services for shopping centres, retail complexes and large commercial facilities across Melbourne and regional country towns. From routine maintenance to emergency repairs, JBM works with shopping centre owners, centre managers, facility managers and property management companies to deliver prompt, professional electrical services that keep your site operating at its best."
-        ],
-        includes: [
-            "Electrical fault finding and repairs",
-            "Lighting maintenance and LED lighting replacement",
-            "Emergency and exit lighting testing and maintenance",
-            "Switchboard inspections and preventative maintenance",
-            "Safety switch (RCD) testing",
-            "Power outage response and emergency repairs",
-            "Replacement of damaged power points and switches",
-            "Car park and external lighting maintenance",
-            "Tenancy electrical maintenance and repairs",
-            "Data and communications fault repairs",
-            "Scheduled preventative maintenance programs",
+            "Installation and electrical connection of electric ovens",
+            "Cooktop installation (electric and induction)",
+            "Rangehood installation and connection",
+            "Dedicated circuits for high-demand appliances",
+            "Appliance disconnection and replacement",
+            "Circuit testing and safety checks",
+            "Switchboard upgrades where required",
             "Testing, commissioning and compliance certification"
         ],
         outro: [
-            "Whether you require ongoing maintenance, after-hours service or urgent electrical repairs, JBM provides responsive, dependable support to help minimise downtime and maintain a safe environment for retailers, staff and the public."
+            "If your new appliance requires additional wiring, a dedicated circuit or a switchboard upgrade, JBM can complete the entire job from start to finish, ensuring your installation is safe, reliable and fully compliant."
         ],
-        related: ["emergency-exit-lighting","lighting-installations","fault-finding"]
+        related: ["rangehood-installations","power-points-switches","appliance-repairs"]
     },
-    "lighting-installations": {
-        title: "Commercial Lighting Installation & Upgrades",
+    "air-conditioning": {
+        image: { src: "assets/images/svc-air-conditioning.avif", alt: "A JBM electrician installing a split system air conditioner", pos: "100% 40%", ratio: "4 / 3" },
+        title: "Air Conditioning",
         intro: [
-            "Professional lighting improves safety, productivity, presentation and energy efficiency in every commercial environment. JBM Electrical Contractors provides complete commercial lighting installation and upgrade services across Melbourne and regional country towns for offices, retail stores, warehouses, factories, medical centres, schools and commercial facilities."
+            "JBM Electrical provides professional installation of split system air conditioning units for a wide range of applications, including residential homes, bedrooms, offices, data rooms, and other commercial and industrial spaces."
         ],
         includes: [
-            "LED lighting installation and upgrades",
-            "Fluorescent light replacement and conversion to LED",
-            "Commercial downlight installation",
-            "Office, retail and warehouse lighting",
-            "High-bay and low-bay lighting installation",
-            "External building and façade lighting",
-            "Car park and security lighting",
-            "Emergency and exit lighting installation and testing",
-            "Lighting control systems, timers and sensors",
-            "Lighting circuit installation and alterations",
-            "Energy-efficient lighting upgrades and recommendations",
-            "Fault finding, repairs and replacement of existing light fittings",
-            "Testing, commissioning and compliance certification"
+            "Electrical connection for new AC units",
+            "Dedicated circuit installations with Isolator",
+            "Power point for split system outdoor units",
+            "Replacement of existing aircon unit",
+            "Installations done on Single and Double storey houses/buildings",
+            "Upgrade switchboard to accommodate new air conditioning"
         ],
-        related: ["lighting-design-energy","emergency-exit-lighting","shop-fitouts"]
+        related: ["ceiling-exhaust-fans","electrical-heating","switchboard-upgrades"]
     },
-    "new-construction-wiring": {
-        title: "New Commercial Construction Wiring",
+    "rangehood-installations": {
+        title: "Rangehood Installation & Electrical Connection",
         intro: [
-            "JBM Electrical Contractors provides complete electrical installations for new commercial construction projects across Melbourne and regional country towns. From the initial rough-in through to final fit-off, testing and certification, we deliver high-quality electrical work that keeps your project on schedule and built to specification."
+            "A properly installed rangehood improves ventilation, removes cooking odours and helps keep your kitchen fresh and clean. JBM Electrical Contractors provides professional rangehood installation and electrical connection services across Melbourne and regional country towns."
         ],
         includes: [
-            "Complete electrical installations for new commercial buildings",
-            "Rough-in wiring and cable installation",
-            "Power and lighting installation",
-            "General power outlets and dedicated circuits",
-            "Main switchboard and distribution board installation",
-            "Three-phase power installations",
-            "Data, communications and network cabling",
-            "Emergency and exit lighting systems",
-            "Security, access control and CCTV pre-wiring",
-            "Electrical services for HVAC and mechanical equipment",
-            "Final fit-off and electrical connections",
-            "Testing, inspection and compliance certification",
-            "As-built documentation and project handover"
+            "Electrical connection of new rangehoods",
+            "Hardwired rangehood installations",
+            "Installation of new power points where required",
+            "Replacement of existing rangehoods",
+            "Electrical disconnection and reconnection during kitchen renovations",
+            "Dedicated electrical circuits where required",
+            "Wiring alterations for new kitchen layouts",
+            "Fault finding and repairs to existing rangehood circuits"
         ],
-        related: ["shop-fitouts","tenant-improvements","lighting-installations"]
+        related: ["stove-oven-cooktop","power-points-switches","lighting-downlights"]
     },
-    "emergency-exit-lighting": {
-        title: "Emergency & Exit Lighting",
+    "smart-home-automation": {
+        title: "Smart Home Automation",
+        intro: "JBM wires up and installs smart home systems in new and existing homes, from smart switches through to more involved automation setups.",
+        includes: ["Smart switch installation","Smart lighting controls","Automated dimming systems","Integration with existing wiring","New circuit installation for smart systems","Wi-fi access point wiring"],
+        related: ["lighting-downlights","data-tv-points","power-points-switches"]
+    },
+    "electrical-heating": {
+        title: "Electrical Heating Installation",
         intro: [
-            "Emergency lighting is a critical part of workplace safety, providing illumination during power failures or emergencies to help occupants safely exit the building. JBM works with businesses, property managers and facility operators to ensure systems are installed correctly, regularly maintained and operating reliably."
+            "Whether you're building, renovating or replacing existing heating, we provide safe, reliable electrical installations to suit your home and needs."
         ],
         includes: [
-            "Emergency light installation",
-            "Exit sign installation and replacement",
-            "LED emergency lighting upgrades",
-            "Battery backup systems",
-            "Emergency lighting repairs and fault finding",
-            "Regular testing and maintenance",
-            "Scheduled maintenance programs",
-            "Replacement of faulty batteries and components",
-            "Compliance testing and reporting",
-            "Certification and maintenance documentation"
+            "Electric panel and wall-mounted heater installation",
+            "Heated towel rail connections",
+            "Dedicated circuits for heating systems",
+            "Replacement of faulty or outdated heaters",
+            "Electrical connections for heating appliances",
+            "Fault finding and repairs",
+            "Switchboard upgrades where required"
         ],
-        related: ["fire-alarm","lighting-installations","shopping-centre-maintenance"]
+        related: ["air-conditioning","safety-switches","switchboard-upgrades"]
+    },
+    "tv-wall-mounting": {
+        image: { src: "assets/images/svc-tv-mounting.avif", alt: "Two JBM electricians mounting a TV on a wall", pos: "50% 40%", ratio: "4 / 3" },
+        title: "TV & Wall Mounting",
+        intro: [
+            "JBM Electrical provides professional TV wall mounting services, including secure installation of televisions and in-wall cable management to conceal power and audio-visual cabling for a clean, modern finish."
+        ],
+        includes: [
+            "Wall mounting of TVs and digital smart frames",
+            "Recessed power point installation for wall-mounted TVs",
+            "TV mounting with concealed cabling and in-wall cable management",
+            "New circuit installation where needed",
+            "TV antenna installation",
+            "Installation of projectors and screens",
+            "Mounting of speakers and surround sound units"
+        ],
+        related: ["data-tv-points","power-points-switches","smart-home-automation"]
+    },
+    "data-tv-points": {
+        title: "Data & TV Point Installation",
+        intro: [
+            "Whether you're setting up a home office, creating a media room, improving your home network or simply relocating your television, JBM installs data and TV outlets exactly where you need them. We ensure all cabling is neatly concealed wherever possible, professionally terminated and fully tested for reliable performance."
+        ],
+        includes: [
+            "Data point installation",
+            "TV antenna point installation",
+            "Additional TV and data outlets for bedrooms, studies and living areas",
+            "Home office and workstation data points",
+            "NBN internal cabling and relocation",
+            "Network cable installation and cable management",
+            "Cable runs through walls, ceilings and roof spaces",
+            "Conduit and cable containment installation",
+            "Relocation of existing TV and data points",
+            "TV wall-mount cable concealment",
+            "Testing and certification of all data and TV cabling",
+            "Fault finding and repairs to existing data and TV outlets"
+        ],
+        related: ["tv-wall-mounting","smart-home-automation","power-points-switches"]
     },
     "ev-charger": {
         title: "EV Charger Supply & Install",
         intro: [
-            "JBM Electrical Contractors provides complete EV charging solutions for homes across Melbourne and regional country towns.",
             "Whether you've purchased a new electric vehicle or are planning ahead, JBM Electrical can recommend the right charging solution to suit your home, vehicle and budget."
         ],
         lead: "We manage the entire process from start to finish, including:",
@@ -597,109 +586,85 @@ window.JBM_SERVICES = {
             "Testing, commissioning and compliance certification",
             "User setup and demonstration to ensure you get the most from your new charger"
         ],
-        related: ["new-construction-wiring","network-data"]
+        related: ["switchboard-upgrades","power-points-switches","safety-switches"]
     },
-    "fire-alarm": {
-        title: "Fire Alarm Installation & Maintenance",
+    "switchboard-upgrades": {
+        image: { src: "assets/images/svc-switchboard.avif", alt: "A JBM electrician working inside a switchboard", pos: "70% 40%" },
+        title: "Switchboard Upgrades & Underground Cabling",
         intro: [
-            "Whether you're fitting out a new commercial building, upgrading an existing system or requiring ongoing maintenance, JBM delivers dependable fire alarm solutions with professional installation, testing and documentation."
+            "Your switchboard is the heart of your home's electrical system. If it's outdated, overloaded or doesn't meet current safety standards, it can pose a serious safety risk and limit your ability to add new electrical appliances such as EV chargers, air conditioners or solar systems.",
+            "JBM Electrical Contractors provides professional switchboard upgrades, replacements and underground cabling services for homes across Melbourne and regional country towns."
         ],
         includes: [
-            "Fire alarm panel installation",
-            "Smoke detector and heat detector installation",
-            "Manual call point installation",
-            "Alarm sounder and strobe installation",
-            "Fire alarm system upgrades and modifications",
-            "System testing and commissioning",
-            "Fault finding and repairs",
-            "Battery backup testing and replacement",
-            "Scheduled maintenance contracts",
-            "Compliance inspections and reporting",
-            "Certification and system documentation"
+            "Complete switchboard replacement",
+            "Safety switch (RCD) installation and upgrades",
+            "Circuit breaker replacement and upgrades",
+            "Replacement of old ceramic fuses with modern protection",
+            "Single-phase and three-phase distribution board installation",
+            "Main switch upgrades",
+            "Underground consumer mains and underground cabling installation",
+            "Capacity upgrades for home extensions, renovations and new electrical loads",
+            "Switchboard upgrades for EV chargers, solar systems and battery storage",
+            "Fault finding and repairs to existing switchboards",
+            "Meter panel upgrades where required",
+            "Testing, commissioning and compliance certification"
         ],
-        related: ["emergency-exit-lighting","shopping-centre-maintenance"]
+        related: ["safety-switches","ev-charger","electrical-heating"]
     },
-    "network-data": {
-        title: "Commercial Network & Data Solutions",
+    "safety-switches": {
+        title: "Safety Switch (RCD) Installation & Testing",
         intro: [
-            "Reliable data and communication systems are essential for every modern business. JBM Electrical Contractors provides professional network and data cabling solutions for commercial premises across Melbourne and regional country towns, delivering fast, dependable connectivity for offices, retail stores, warehouses, medical facilities and industrial sites.",
-            "Whether you're setting up a new business, expanding your existing network or upgrading outdated cabling, JBM designs and installs structured cabling systems that support your current needs while allowing for future growth."
+            "Safety switches (Residual Current Devices, or RCDs) are one of the most important electrical safety devices in your home.",
+            "JBM Electrical Contractors supplies, installs, tests and certifies safety switches for homes, rental properties, farms, businesses and commercial premises across Melbourne and regional country towns."
+        ],
+        lead: "Our services include:",
+        includes: [
+            "Installation of new safety switches (RCDs)",
+            "Upgrading older switchboards to current Australian Standards",
+            "Routine testing and compliance checks",
+            "Fault finding for nuisance tripping and electrical issues",
+            "Replacement of faulty or damaged RCDs",
+            "Protection for power circuits, lighting circuits and specialised equipment",
+            "Testing and certification to Australian Standards",
+            "Rental property electrical safety inspections"
+        ],
+        related: ["switchboard-upgrades","tenancy-safety-checks","ev-charger"]
+    },
+    "appliance-repairs": {
+        title: "Appliance Repairs & Electrical Fault Finding",
+        intro: [
+            "Whether your appliance has stopped working, is tripping the safety switch or isn't operating as it should, JBM can diagnose the electrical fault and recommend the most cost-effective solution. If a repair is practical, we'll complete it safely. If replacement is the better option, we'll provide honest advice to help you make the right decision."
         ],
         includes: [
-            "Data point installation",
-            "CAT6 and CAT6A structured data cabling",
-            "Network cabinet and communications rack installation",
-            "Patch panel installation and termination",
-            "Cable runs through walls, ceilings and roof spaces",
-            "Conduit and cable containment systems",
-            "Wi-Fi access point cabling and installation",
-            "NBN internal cabling and network distribution",
-            "Fibre optic pre-installation pathways (where required)",
-            "Office relocations and additional network outlets",
-            "Cable labelling and network organisation",
-            "Testing, certification and compliance reporting"
+            "Electrical fault finding and diagnosis",
+            "Appliance testing and safety checks",
+            "Repairs to electrical faults in household appliances",
+            "Oven and cooktop fault diagnosis",
+            "Rangehood electrical repairs",
+            "Electric hot water system fault finding",
+            "Faulty switches, thermostats and heating elements",
+            "Power cord and plug replacement where permitted",
+            "Safe disconnection of faulty appliances",
+            "Repair or replacement recommendation"
         ],
-        outro: [
-            "Whether you require a single data outlet or a complete commercial network installation, JBM delivers neat, reliable and professionally installed cabling that keeps your business connected."
-        ],
-        related: ["tenant-improvements","shop-fitouts","new-construction-wiring"]
+        related: ["stove-oven-cooktop","power-points-switches","safety-switches"]
     },
-    "lighting-design-energy": {
-        title: "Lighting Design & Energy Efficient Upgrades",
+    "tenancy-safety-checks": {
+        title: "Residential Tenancy Safety Checks",
         intro: [
-            "From existing lighting assessments through to complete LED conversions, JBM manages the entire electrical process from design changes and installation through to final testing and commissioning.",
-            "We work with offices, retail spaces, warehouses, industrial facilities, medical centres and commercial buildings to deliver practical lighting solutions that improve visibility, reduce running costs and support long-term energy savings."
+            "JBM Electrical provides professional electrical safety inspections for rental properties across Melbourne and regional Victoria, helping landlords and property managers keep properties safe and compliant."
         ],
         includes: [
-            "Existing lighting assessment and site inspection",
-            "LED lighting upgrades and replacement",
-            "Commercial lighting redesign and layout improvements",
-            "Lighting control systems",
-            "Sensor and timer installation",
-            "Energy-efficient lighting recommendations",
-            "Energy saving calculations and upgrade advice",
-            "Lighting circuit modifications",
-            "Emergency and exit lighting upgrades",
-            "Full electrical installation and commissioning",
-            "Testing, certification and compliance documentation"
+            "Electrical safety inspection",
+            "Safety switch (RCD) testing",
+            "Switchboard and wiring inspection",
+            "Power point, switch and lighting checks",
+            "Identification of damaged or non-compliant equipment",
+            "Fault finding and repair recommendations",
+            "Detailed inspection reports",
+            "Compliance documentation"
         ],
-        related: ["lighting-installations","shop-fitouts","shopping-centre-maintenance"]
-    },
-    "fault-finding": {
-        title: "Commercial Electrical Fault Finding & Repairs",
-        intro: [
-            "Unexpected electrical faults can disrupt your business, affect productivity and create safety risks. JBM Electrical Contractors provides fast, professional fault finding and repair services for commercial premises across Melbourne and regional country towns, helping businesses minimise downtime and restore safe, reliable operation."
-        ],
-        includes: [
-            "Electrical fault diagnosis and troubleshooting",
-            "Circuit testing and fault location",
-            "Switchboard inspections and testing",
-            "Circuit breaker and safety switch (RCD) testing",
-            "Power outage investigation and repairs",
-            "Lighting fault diagnosis and repairs",
-            "Power point and switch repairs",
-            "Replacement of faulty electrical components",
-            "Three-phase fault diagnosis",
-            "Preventative maintenance recommendations",
-            "Compliance testing following repairs",
-            "Detailed documentation and service reports"
-        ],
-        related: ["shopping-centre-maintenance","medical-dental","bakeries-hospitality"]
-    },
-    "testing-compliance": {
-        title: "Electrical Testing & Compliance",
-        intro: [
-            "JBM Electrical provides professional electrical testing to ensure systems are safe, compliant, and operating efficiently. Our testing services identify faults, verify protection systems, and help prevent electrical failures."
-        ],
-        includes: [
-            "Safety inspections and visual checks",
-            "Insulation and continuity testing",
-            "RCD and protection testing",
-            "Fault finding and diagnostics",
-            "Equipment and circuit testing",
-            "Compliance verification and reporting"
-        ],
-        related: ["fault-finding","fire-alarm","emergency-exit-lighting"]
+        related: ["safety-switches","switchboard-upgrades","appliance-repairs"]
     }
 };
 </script>
