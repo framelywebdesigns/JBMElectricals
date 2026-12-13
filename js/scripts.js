@@ -363,7 +363,17 @@ document.querySelectorAll(".fade-up").forEach(function(el) {
     function renderOverview() {
         setHero(true);
         var html = "<div class=\"sp-overview\">";
-        html += "<p class=\"sp-overview-intro\">" + JBM_CATEGORY_INTRO + "</p>";
+        var introHtml = "<p class=\"sp-overview-intro\">" + JBM_CATEGORY_INTRO + "</p>";
+        var ci = window.JBM_CATEGORY_IMAGE;   /* optional sector photo: { src, alt, pos, ratio } */
+        if (ci && ci.src) {
+            html += "<div class=\"sp-overview-top\">" + introHtml +
+                "<figure class=\"sp-overview-media\">" +
+                "<img src=\"" + ci.src + "\" alt=\"" + (ci.alt || "") + "\" loading=\"lazy\"" +
+                " style=\"" + (ci.ratio ? "--ratio:" + ci.ratio + ";" : "") + (ci.pos ? "object-position:" + ci.pos + ";" : "") + "\">" +
+                "</figure></div>";
+        } else {
+            html += introHtml;
+        }
         html += "<div class=\"sp-overview-grid\">";
         Object.keys(JBM_SERVICES).forEach(function(id) {
             var s   = JBM_SERVICES[id];
