@@ -68,6 +68,28 @@
             font-weight: 300; max-width: 580px;
             margin-top: 14px; margin-bottom: 40px;
         }
+        /* Optional sector photo: intro text left, framed photo right (desktop) */
+        .sp-overview-top { display: grid; grid-template-columns: minmax(0,1fr) 360px; gap: 56px; align-items: center; margin-bottom: 48px; }
+        .sp-overview-top .sp-overview-intro { margin-bottom: 0; }
+        @media (min-width: 1101px) {
+            /* Lead-paragraph size so the text holds its own beside the photo */
+            .sp-overview-top .sp-overview-intro { font-size: 20px; line-height: 1.7; max-width: 540px; }
+        }
+        .sp-overview-media { position: relative; margin: 0; }
+        .sp-overview-media::before {
+            content: ""; position: absolute; top: 16px; left: -16px; width: 100%; height: 100%;
+            border: 2px solid var(--amber); opacity: .25; z-index: 0;
+        }
+        .sp-overview-media img {
+            position: relative; z-index: 1; display: block; width: 100%; height: auto;
+            aspect-ratio: var(--ratio, 4 / 5); object-fit: cover;
+        }
+        @media (max-width: 1100px) {
+            .sp-overview-top { grid-template-columns: 1fr; gap: 28px; margin-bottom: 36px; }
+            .sp-overview-media { order: -1; }
+            .sp-overview-media::before { display: none; }
+            .sp-overview-media img { aspect-ratio: 3 / 2; }
+        }
         .sp-overview-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2px; }
         .sp-card {
             background: var(--off-white);
@@ -415,6 +437,7 @@
 <script>
 window.JBM_CATEGORY = "Domestic";
 window.JBM_CATEGORY_INTRO = "JBM handles residential electrical work across Melbourne. From small repairs and single installations through to full switchboard upgrades, here is what we cover.";
+window.JBM_CATEGORY_IMAGE = { src: "assets/images/photo-domestic-chandelier.avif", alt: "JBM electricians installing a chandelier in a home stairwell", pos: "50% 15%", ratio: "4 / 5" };
 window.JBM_SERVICES = {
     "power-points-switches": {
         image: { src: "assets/images/svc-power-points.avif", alt: "A JBM electrician wiring a wall power point", pos: "75% 40%" },
@@ -572,6 +595,7 @@ window.JBM_SERVICES = {
         related: ["tv-wall-mounting","smart-home-automation","power-points-switches"]
     },
     "ev-charger": {
+        image: { src: "assets/images/photo-ev-charger.avif", alt: "Wall-mounted EV charger installed in a home garage", pos: "50% 20%", ratio: "4 / 5" },
         title: "EV Charger Supply & Install",
         intro: [
             "Whether you've purchased a new electric vehicle or are planning ahead, JBM Electrical can recommend the right charging solution to suit your home, vehicle and budget."
